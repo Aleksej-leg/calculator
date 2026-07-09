@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор температур</title>
+    <!-- Подключение Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        
+        body {
+            background-color: #3889da;
+            font-family: Arial, sans-serif;
+            
+        }
+        .content {
+            background-color: #fff; 
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 1200px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+       
+        header {
+            background-color: #a7d7f9;
+            padding: 15px 20px;
+        }
+        
+        footer {
+            background-color: #005a87; 
+            padding: 20px;
+            font-size: 14px;
+            color: #ffffff; 
+            text-align: center; 
+        }
+        
+        .info-section {
+            background-color: #ffffff; 
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            margin-top: 0;
+        }
+        
+        .results-table th, .results-table td {
+            text-align: center;
+        }
+        
+        .info-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        a {
+            color: #0a69cf;
+            text-decoration: underline;
+        }
+        
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        @media (max-width: 768px) {
+            .header-left, .header-right {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+        }
+        
+        .bottom-text {
+            margin-top: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background-color: #ffffff;
+        }
+    
+        .formula-highlight {
+            background-color: #fab2b2 !important;
+            transition: background-color 0.5s ease-in-out !important; /*плавное подсвечивание*/
+        }
+        
+        .theory-col {
+            flex: 0 0 auto;
+            width: 66.666%; 
+        }
+        .calculator-col {
+            flex: 0 0 auto;
+            width: 33.333%; 
+        }
+        
+        @media (max-width: 768px) {
+            .theory-col, .calculator-col {
+                width: 100%;
+            }
+        }
+        
+       
+        .results-table td:first-child {
+            white-space: nowrap;
+        }
+
+        /* Стиль для заголовка шапки */
+        .header-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #000000;
+            text-align: center;
+            margin: 0;
+            padding: 10px 0;
+        }
+        
+        /* Стиль для контейнера логотипа */
+        .logo-container {
+            display: flex;
+            align-items: left;
+            justify-content: flex-start;
+            height: 100%;
+        }
+        
+        .logo-container img {
+            max-height: 100px;
+            width: auto;
+        }
+        
+        /* Адаптация для мобильных */
+        @media (max-width: 768px) {
+            .logo-container {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            
+            .header-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+
+<header class="container-fluid">
+    <div class="row align-items-center">
+        <div class="col-2 logo-container">
+            <img src="логотип.png" alt="логотип" width="80" height="96" />
+        </div>
+        <div class="col-7">
+            <h1 class="header-title">Ваш надежный помощник: в переводе температур</h1>
+        </div>
+    </div>
+</header>
+
+
+<div class="container my-4">
+
+    
+    <div class="row">
+        <div class="col-8">
+            <div class="info-section">
+                <h2>Теоретическая информация</h2>
+                <div class="info-text">
+                    <p>
+                        Температу́ра (от лат. temperatura — надлежащее смешение, нормальное состояние) — физическая величина, 
+                        примерно характеризующая приходящуюся на одну степень свободы среднюю кинетическую энергию частиц макроскопической системы, 
+                        находящейся в состоянии термодинамического равновесия.
+                    </p>
+                    <p id="celsius-info">
+                        <strong>Градус Цельсия (°С) Celsius.</strong><br>
+                        Температурная шкала, названная в честь предложившего 
+                        её в 1742 году учёного из Швеции Андерса Цельсия (A. Celsius, 1701 - 1744). В данной температурной 
+                        шкале 1 градус ( 1 °С) равен 1/100 разности температур кипения воды и таяния льда при атмосферном давлении, 
+                        точка таяния льда принята за 0 °С, а точка кипения воды - за 100 °С.
+                    </p>
+                    <p id="fahrenheit-info">
+                        <strong>Градус Фаренгейта (F) Fahrenheit.</strong><br>
+                        Шкала температур, которая была названа в честь предложившего её в 1724 году 
+                        немецкого физика Габриеля Даниеля Фаренгейта (D. G. Fahrenheit, 1686 — 1736). В данной температурной 
+                        шкале 1 градус ( 1 °F) равен 1/180 разности температур кипения воды и таяния льда при атмосферном давлении, точка 
+                        таяния льда принята за +32 °F .Температура по Фаренгейту связана с температурой 
+                        по Цельсию соотношением t °С = 5/9 (t °F - 32). 1 °F = 5/9 °С
+                    </p>
+                    <p id="kelvin-info">
+                        <strong>Шкала Кельвина (K) Kelvin.</strong><br>
+                        Названа по имени У.Томсона (Кельвина) предложившего принцип 
+                        построения этой шкалы в 1848 году. Это термодинамическая температурная шкала, в которой отсчет 
+                        температуры ведётся от абсолютного нуля ( такого состояния, соответствующего полному отсутствию 
+                        тепловых колебаний), а один Кельвин равен 1/273.15 расстояния от абсолютного нуля до тройной точки воды 
+                        (такого состояния, при котором вода, водяной пар и лед находятся в равновесии). 1 °С = K — 273,15 1 K = °С + 273,15
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="calculator-col">
+            <div class="info-section">
+                <h2>Калькулятор</h2>
+                <form id="tempForm" class="mb-3">
+                    <div class="mb-3">
+                        <label for="scaleSelect" class="form-label">Исходная шкала</label>
+                        <select class="form-select" id="scaleSelect" required>
+                            <option value="C">Цельсий (°C)</option>
+                            <option value="F">Фаренгейт (°F)</option>
+                            <option value="K">Кельвин (K)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="valueInput" class="form-label">Значение температуры</label>
+                        <input type="number" class="form-control" id="valueInput" placeholder="Введите число" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Рассчитать</button>
+                </form>
+
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered results-table mt-4" id="resultsTable" style="display:none;">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Величина</th>
+                                <th>Значение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr>
+                                <td>°C (Цельсий) <a href="#" id="link-celsius">подробно о цельсия</a></td>
+                                <td id="celsiusResult"></td>
+                             </tr>
+                             <tr>
+                                <td>°F (Фаренгейт) <a href="#" id="link-fahrenheit">подробно о фарангейта</a></td>
+                                <td id="fahrenheitResult"></td>
+                             </tr>
+                             <tr>
+                                <td>K (Кельвин) <a href="#" id="link-kelvin">подробно кельвина</a></td>
+                                <td id="kelvinResult"></td>
+                             </tr>
+                        </tbody>
+                     </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div> 
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Переменная для хранения таймера
+    let highlightTimer = null;
+
+    // Функция для подсветки элементов с формулами
+    function highlightFormulaElements(ids) {
+        // Очищаем предыдущий таймер, если он был
+        if (highlightTimer) {
+            clearTimeout(highlightTimer);
+        }
+        
+      
+        
+        // Подсвечиваем новые элементы
+        ids.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.classList.add('formula-highlight');
+            }
+        });
+        
+        // Устанавливаем таймер на 3 секунды для снятия подсветки
+        highlightTimer = setTimeout(() => {
+            document.querySelectorAll('.formula-highlight').forEach(el => {
+                el.classList.remove('formula-highlight');
+            });
+            highlightTimer = null;
+        }, 3000);
+    }
+
+    document.getElementById('tempForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const scale = document.getElementById('scaleSelect').value;
+        const value = parseFloat(document.getElementById('valueInput').value);
+
+        let celsius, fahrenheit, kelvin;
+
+        if (scale === 'C') {
+            celsius = value;
+            fahrenheit = (value * 9/5) + 32;
+            kelvin = value + 273.15;
+        } else if (scale === 'F') {
+            celsius = (value - 32) * 5/9;
+            fahrenheit = value;
+            kelvin = celsius + 273.15;
+        } else if (scale === 'K') {
+            celsius = value - 273.15;
+            fahrenheit = (celsius * 9/5) + 32;
+            kelvin = value;
+        }
+
+        
+        fahrenheit = fahrenheit.toFixed(1);
+        kelvin = kelvin.toFixed(2);
+
+        document.getElementById('celsiusResult').textContent = celsius;
+        document.getElementById('fahrenheitResult').textContent = fahrenheit;
+        document.getElementById('kelvinResult').textContent = kelvin;
+
+        document.getElementById('resultsTable').style.display = 'table';
+    });
+
+    // Обработчики для ссылок на формулы
+    document.getElementById('link-celsius').addEventListener('click', function(e) {
+        highlightFormulaElements(['celsius-info']);
+    });
+
+    document.getElementById('link-fahrenheit').addEventListener('click', function(e) {
+        highlightFormulaElements(['fahrenheit-info']);
+    });
+
+    document.getElementById('link-kelvin').addEventListener('click', function(e) {
+        highlightFormulaElements(['kelvin-info']);
+    });
+</script>
+
+
+<footer class="container-fluid">
+    <div class="row">
+        <div class="col-12 text-center">
+            <p>Спасибо, что пользуетесь нашим калькулятором! Все права защищены &copy; 2026. Ваш надежный помощник в переводе температур. При необходимости свяжитесь с нами: <a href="mailto:email@example.com">netbaj2002@mail.com</a></p>
+            <p>Следите за обновлениями и новыми функциями!</p>
+            <p>115191, г. Москва, пер. Духовской, д.17, строен. 15, этаж 2, ком. 11, оф.23</p>
+            <a href="telegram" style="margin-left:20px;">telegram</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
